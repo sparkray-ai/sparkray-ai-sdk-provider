@@ -1,0 +1,58 @@
+{
+  "name": "@sparkray/ai-sdk-provider",
+  "version": "0.1.0",
+  "description": "Official SparkRay provider for the Vercel AI SDK — OpenAI-compatible chat, embeddings, image generation, and USD quoting",
+  "license": "MIT",
+  "homepage": "https://sparkray.ai/docs/openai-compatible",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sparkray-ai/sparkray-ai-sdk-provider.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sparkray-ai/sparkray-ai-sdk-provider/issues"
+  },
+  "keywords": [
+    "sparkray",
+    "ai-sdk",
+    "vercel-ai-sdk",
+    "ai",
+    "llm",
+    "image-generation",
+    "multimodal",
+    "openai-compatible"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.112",
+    "@ai-sdk/provider": "^4.0.43",
+    "@ai-sdk/provider-utils": "^5.0.99"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.9",
+    "typescript": "^5.8.2",
+    "vitest": "^3.2.4"
+  }
+}
